@@ -1,0 +1,9 @@
+=== Relatório: Bitcoin via 2 fontes cruzadas ===
+
+Preço BTC (CoinGecko, USD): $ 64,678.00
+Taxa de câmbio USD -> BRL (open.er-api.com): R$ 5.0958
+
+Preço BTC calculado (USD x taxa): R$ 329,583.50
+Preço BTC nativo (CoinGecko, BRL): R$ 332,359.00
+
+Diferença entre as fontes: R$ 2,775.50 (0.84%)
