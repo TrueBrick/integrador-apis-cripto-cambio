@@ -37,3 +37,17 @@ Ver [`ARQUITETURA.md`](./ARQUITETURA.md) para o fluxo completo e as decisões de
 ---
 
 *Projeto do Diário Técnico DevOS-Rodrigo — Bloco 2 (HTTP e APIs) / Ciclo 2 — Web e Backend.*
+
+## Decisões e aprendizados
+
+> Projeto de estudo do meu percurso de transição para engenharia de software. As decisões abaixo foram registradas no meu diário técnico no dia em que o projeto foi construído.
+
+- **Cruzar, não concatenar.** O valor do projeto não está em consumir duas APIs, está em usar uma para conferir a outra. Na execução registrada, a diferença entre as fontes ficou em 0,84% — consistente com o spread normal de câmbio. Uma diferença grande seria o sinal de alerta que o relatório existe para dar.
+- **Uma função por fonte, para isolar impacto.** Se a CoinGecko mudar o formato da resposta amanhã, só `buscar_preco_cripto()` precisa mudar; `buscar_taxa_cambio()`, `montar_relatorio()` e `salvar_relatorio()` não percebem.
+- **Guard de `status_code` dentro de cada busca, não só no fim.** Cada função confere a própria resposta antes de devolver dado. Assim uma fonte fora do ar produz uma mensagem clara em vez de derrubar o script com um `KeyError` três passos depois.
+- **`main()` só monta o relatório se as duas fontes responderam.** Relatório pela metade é pior que relatório nenhum, porque parece completo.
+- **`encoding="utf-8"` ao salvar.** O relatório tem acento e cifrão; sem declarar o encoding, o arquivo sai corrompido dependendo do sistema.
+
+### O que quebrou no caminho
+
+Criei o arquivo `.py` dentro da pasta `venv/` sem querer — e não foi a primeira vez. O terminal estava na pasta certa; o problema era qual pasta estava selecionada no Explorer do VS Code na hora de criar o arquivo. São dois sistemas de navegação independentes, e eu vinha tratando como se fossem um só.
